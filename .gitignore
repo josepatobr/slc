@@ -1,0 +1,59 @@
+# Automatically created by ruff.
+# ==========================================
+# MÍDIA E VÍDEOS (O que geralmente pesa 1GB+)
+# ==========================================
+media/
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.flv
+*.wmv
+*.ts
+*.m3u8
+*.mp3
+*.wav
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# ==========================================
+# PYTHON & AMBIENTE VIRTUAL
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.uv/
+
+# ==========================================
+# DJANGO & BANCO DE DADOS LOCAL
+# ==========================================
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+*.log
+local_settings.py
+
+# ==========================================
+# VARIÁVEIS DE AMBIENTE E SEGREDOS
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# SISTEMA OPERACIONAL & EDITORES (VS Code / Linux)
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

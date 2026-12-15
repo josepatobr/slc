@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="body">    
+        <br><br><br>
+    
+        <h1 class="title">{{ serie.title_serie }}</h1>
+        <h2 class="title_episodio"> Episodio {{ episodio.episode_number }}: {{ episodio.title_episode }}</h2>
+        <h3 class="season_number"> Temporada: {{episodio.season_number}}</h3> <!-- Corrigido para h3 -->
+
+        <div class="card-serie">  
+            <div class="div-serie">
+                <video data-src="{{ episodio.file_episode.url }}" type="video/mp4" class="video" id="Video" controls></video>
+            </div>
+        </div>
+        <br>
+        <div class="card_episodio">
+            <h1 class="title_episodios"> Episodios da {{ episodio.season_number }} temporada </h1>
+            <div>
+                {% for ep in episodios %}
+                    <div class="item-episodio">
+                        <a href="{% url 'episodio' ep.id %}">
+                            <img src="{{ serie.serie_cover.url }}" width="75" height="75" alt="Capa do episódio">
+                        </a>                        
+                        <h1 class="episodios"> {{ ep.episode_number }}: {{ ep.title_episode }} </h1>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const Get_video = document.getElementById("Video");
+            const videoSrc = Get_video.dataset.src;
+            
+            if (Get_video.canPlayType('application/vnd.apple.mpegurl')){
+                Get_video.src = videoSrc;
+                
+                Get_video.addEventListener('loadedmetadata', function () {
+                    Get_video.play();
+                });
+            }
+
+            else if(Hls.isSupported()){
+                const hls = new Hls();
+                hls.loadSource(videoSrc)
+                hls.attachMedia(Get_video)    
+                hls.on(Hls.Events.MANIFEST_PARSED, function () {
+                Get_video.play();
+                });
+            } 
+            else {
+                console.error('Este navegador não é compatível com HLS.');
+            }
+        })
+    </script>
+{% endblock %}

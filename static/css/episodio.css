@@ -1,0 +1,65 @@
+.body{
+    background-color: #111418;
+    scroll-behavior: smooth;
+    padding: 20px; 
+}
+
+.title{
+    color: whitesmoke;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 50px;
+    text-align: center;
+    text-decoration: underline;
+}
+
+.title_episodio{
+    color: whitesmoke;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 30px;
+    text-align: center;
+}
+
+.season_number{    
+    color: whitesmoke;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    text-align: center;
+}
+
+.card_episodio {
+    border: 1px solid white;
+    width: 100%;
+    color: white;
+    padding: 10px;
+    background-color: #111418;
+}
+
+.title_episodios{
+    color: whitesmoke;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    text-align: center;
+    text-decoration: underline;
+}
+
+
+.item-episodio {
+    border: 1px solid white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px;
+    width: 20%;
+}
+
+.episodios{
+    color: white;
+    font-size: 15px;
+}
+
+.video{
+    height: 80%;
+    width: 80%;
+    display: block;
+    margin: 0 auto;
+}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="body">    
+        <br><br><br>
+        
+        <h1 class="title">{{ movie.title_movie }}</h1>
+
+        <div class="card-movie">  
+            <div class="div-movie">
+                <video data-src="{{ movie.file_movie.url }}" type="video/mp4" class="video" id="Video" controls></video>
+                <br>
+                <p class="description_movie">DESCRIÇÃO: {{ movie.description }}</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const Get_video = document.getElementById("Video");
+            const videoSrc = Get_video.dataset.src;
+            
+            if (Get_video.canPlayType('application/vnd.apple.mpegurl')){
+                Get_video.src = videoSrc;
+                
+                Get_video.addEventListener('loadedmetadata', function () {
+                    Get_video.play();
+                });
+            }
+
+            else if(Hls.isSupported()){
+                const hls = new Hls();
+                hls.loadSource(videoSrc)
+                hls.attachMedia(Get_video)    
+                hls.on(Hls.Events.MANIFEST_PARSED, function () {
+                Get_video.play();
+                });
+            } 
+            else {
+                console.error('Este navegador não é compatível com HLS.');
+            }
+        })
+    </script>
+{% endblock %}

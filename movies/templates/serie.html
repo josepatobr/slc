@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="body">    
+        <br><br><br>
+    
+        <h1 class="title">{{ serie.title_serie }}</h1>
+        <img src="{{ serie.serie_cover.url }}" class="img" alt="Capa da serie">
+
+        <h3 class="season_number"> Temporadas: {{serie.season_all}}</h2>
+        <p class="description_serie">DESCRIÇÃO: {{ serie.description }}</p>
+        <br>
+
+        <label class="options_seasons" for="options_seasons">Temporada:</label>
+
+        <select name="options_seasons" id="season_all">
+            {% for season in temporadas %}
+                <option value="{{ season }}">Temporada: {{ season }}</option>
+            {% endfor %}
+        </select>
+        <div class="lista-episodios">
+            {% for ep in episodios %}
+                <div class="card-episodio" id="card_episodios" data-season="{{ ep.season_number }}">
+                    <a href="{% url 'episodio' ep.id %}">
+                        <img src="{{ serie.serie_cover.url }}" class="img_ep" alt="Capa do episodio">
+                    </a>
+                    <p>  Episódio {{ ep.episode_number }}: {{ ep.title_episode }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const Get_season = document.getElementById("season_all");
+
+            if (!Get_season) {
+                console.error("Elemento 'season_all' não foi encontrado na página!");
+                return;
+            }
+
+            Get_season.addEventListener("change", function() {
+                const temporadaSelecionada = Get_season.value;
+                console.log("Temporada selecionada com sucesso:", temporadaSelecionada);
+
+                const episodiosCards = document.querySelectorAll(".card-episodio");
+                console.log("Total de cards encontrados:", episodiosCards.length);
+
+                episodiosCards.forEach(function(card){
+                    const temporadaDoEpisodio = card.getAttribute("data-season");
+
+                    if (String(temporadaDoEpisodio) === String(temporadaSelecionada)) {
+                        card.style.display = "block";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+{% endblock %}
